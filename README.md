@@ -192,16 +192,7 @@ The frozen fold models used in the paper are attached to the [GitHub release](ht
 
 ## Citation
 
-```bibtex
-@article{asimeng_forecast_verification,
-  title   = {Forecast verification in post-treatment glioma {MRI}: most skill is regression to the mean},
-  author  = {Asimeng, Ernest and Chen, Jun and Mensah, Godbless and Abiew, Nuku Atta Kordzo and
-             Zhu, Xiangning and Pei, Rumeng and Han, Kai and Liu, Zhe},
-  journal = {Medical Image Analysis},
-  note    = {Submitted},
-  year    = {2026}
-}
-```
+<!--  -->
 
 ## License
 
