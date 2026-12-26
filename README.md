@@ -42,7 +42,7 @@ Skill over persistence in image space (%), held-out co-registered LUMIERE pairs:
 | --- | --- | --- |
 | Most accurate smoothed reference | 25.6 | 27.4 |
 | Image-space U-Net | 32.4 | 28.7 |
-| Bio-SSM-Flow (decoded) | 13.6 | 16.4 |
+| Bio-SSM-Flow (decoded) | −13.6 | 16.4 |
 
 The paper gives the confidence intervals, external results, statistical tests and full analysis.
 
@@ -53,15 +53,16 @@ Two analysis plans were committed to this repository before the analyses they co
 | Plan | Covers | Commit |
 | --- | --- | --- |
 | [`EXTERNAL_VALIDATION_PLAN_v1.0.md`](EXTERNAL_VALIDATION_PLAN_v1.0.md) (drafts v0.1–v0.4 kept) | External validation of the original models | `9ace113` (tag `ext-validation-freeze`) |
-| [`REVISION_PLAN_v2.0.md`](REVISION_PLAN_v2.0.md) | Training arms A and B, hypotheses H1–H4, image-space and clinical analyses | `[commit]` (tag `[tag]`) |
+| [`REVISION_PLAN_v2.0.md`](REVISION_PLAN_v2.0.md) | Training arms A and B, hypotheses H1–H4, image-space and clinical analyses | `8aa23a7` (tag `revision-plan-v2-freeze`) |
 
-Trained models, selected checkpoints and temperatures were recorded with SHA-256 hashes before external evaluation. Every deviation from the plans is listed in Supplementary Table S1 of the paper.
+A clarification of Section 3.1 of the second plan was recorded in [`DEVIATIONS_v2.md`](DEVIATIONS_v2.md) before any analysis (`3646187`); the plan itself is unchanged since its freeze. The arms' model hashes, temperatures and reference fits were frozen in `1cbdf57`. Every deviation from the plans is listed in `DEVIATIONS_v2.md` and in Supplementary Table S1 of the paper.
 
 To inspect a freeze:
 
 ```bash
-git show --stat ext-validation-freeze                       # files frozen and the commit date
+git show --stat ext-validation-freeze revision-plan-v2-freeze 1cbdf57   # files frozen and the commit dates
 git diff ext-validation-freeze -- eval_external.py EXTERNAL_VALIDATION_PLAN_v1.0.md   # empty: unchanged since the freeze
+git diff revision-plan-v2-freeze -- REVISION_PLAN_v2.0.md train.py train_arms.py       # empty: unchanged since the freeze
 ```
 
 `eval_external.py` refuses to run on external data without the freeze commit (`--plan_commit`), and verifies the hashes of all frozen artifacts before computing any forecast.
@@ -87,16 +88,19 @@ All code sits in the repository root. Scripts import one another as sibling modu
 
 ## Installation
 
-Tested on Ubuntu with Python 3.10, PyTorch 2.5.1 and CUDA 12 on an NVIDIA RTX 5880 Ada (48 GB).
+The paper's results were produced on Ubuntu with Python 3.10, PyTorch 2.5.1 built for CUDA 11.8 (`cu118`), on an NVIDIA RTX 5880 Ada (48 GB). `requirements.txt` pins the versions used.
 
 ```bash
 git clone https://github.com/ekwadwo1/Bio-SSM-Flow.git
 cd Bio-SSM-Flow
-conda env create -f environment.yml        # or: pip install -r requirements.txt
-conda activate er_diff
+conda create -n biossmflow python=3.10 -y && conda activate biossmflow
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.txt
+pip install causal-conv1d==<version> mamba-ssm==<version> --no-build-isolation   # compiles CUDA kernels
+source setup_paths.sh                                                           # lets scripts in different folders import each other
 ```
 
-The state-space network requires the `mamba-ssm` CUDA kernels. Within-patient co-registration and external-cohort registration use `antspyx`.
+`mamba-ssm` and `causal-conv1d` compile against the installed PyTorch, so they need a CUDA toolkit that matches it and are installed last. `antspyx` is needed only for within-patient co-registration and external-cohort registration. Newer package versions may work but were not tested.
 
 ## Data
 
@@ -192,7 +196,8 @@ The frozen fold models used in the paper are attached to the [GitHub release](ht
 
 ## Citation
 
-<!--  -->
+```
+```
 
 ## License
 
