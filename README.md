@@ -42,7 +42,7 @@ Skill over persistence in image space (%), held-out co-registered LUMIERE pairs:
 | --- | --- | --- |
 | Most accurate smoothed reference | 25.6 | 27.4 |
 | Image-space U-Net | 32.4 | 28.7 |
-| Bio-SSM-Flow (decoded) | −13.6 | 16.4 |
+| Bio-SSM-Flow (decoded) | 13.6 | 16.4 |
 
 The paper gives the confidence intervals, external results, statistical tests and full analysis.
 
