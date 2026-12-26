@@ -201,7 +201,3 @@ MIT; see [`LICENSE`](LICENSE).
 ## Acknowledgments
 
 We thank the investigators who collected and publicly shared the LUMIERE, UCSF-ALPTDG and MU-Glioma-Post datasets, and The Cancer Imaging Archive for hosting MU-Glioma-Post.
-
-## Acknowledgments
-
-We thank the investigators who collected and publicly shared the LUMIERE, UCSF-ALPTDG, and MU-Glioma-Post datasets, and The Cancer Imaging Archive for hosting MU-Glioma-Post. 
